@@ -1292,7 +1292,7 @@ With no flags, runs the browser device flow (RFC 8628): the CLI shows a
 code you approve at the control plane's app — works on servers/containers
 with no local browser.
 
---token <jwt>       store a real Cognito ID token (AWS mode), no device flow.
+--token <jwt>       store an OIDC ID token from the identity provider, no device flow.
 
 ```
 fabric login [flags]
@@ -1300,7 +1300,7 @@ fabric login [flags]
 
 | flag | default | description |
 |---|---|---|
-| `--token` | `—` | raw Cognito ID token (AWS mode) |
+| `--token` | `—` | raw OIDC ID token from the identity provider |
 
 ### `fabric logout`
 
