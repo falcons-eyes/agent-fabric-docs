@@ -113,6 +113,11 @@ resource through the gateway — nothing else, and only until it expires. Give t
 token to a teammate or paste it into `fabric resolve`. Revoke reach by letting it
 expire (default 10m) rather than reconfiguring the service.
 
+--action takes a comma-separated list, and one token covers all of it. The
+gateway authorizes an MCP or A2A call by its JSON-RPC method, so for MCP the
+actions are method names; the default for mcp:// covers the handshake,
+tools/list and tools/call.
+
 ```
 fabric grant [resource] [flags]
 ```
@@ -120,12 +125,14 @@ fabric grant [resource] [flags]
 Examples:
 
 ```bash
-fabric grant mcp://local-files --action read --ttl 30m
+fabric grant mcp://local-files --ttl 30m
+fabric grant mcp://local-files --action tools/list,tools/call
+fabric grant llm://codegen
 ```
 
 | flag | default | description |
 |---|---|---|
-| `--action` | `—` | granted action (default: the kind's action — llm/router/endpoint invoke, mcp read, a2a delegate, tcp connect) |
+| `--action` | `—` | granted action(s), comma-separated (default: the kind's — llm/router/endpoint invoke, mcp initialize,notifications/initialized,tools/list,tools/call, a2a delegate, tcp connect) |
 | `--json` | `false` | JSON output |
 | `--ttl` | `10m0s` | token lifetime |
 
@@ -254,7 +261,7 @@ fabric resolve [service] [flags]
 Examples:
 
 ```bash
-fabric resolve local-files --action read --cap <token>
+fabric resolve local-files --action tools/call --cap <token>
 
 # The coordinates as an agent reads them.
 fabric resolve tp2-code --action invoke --cap <token> --json
@@ -403,12 +410,12 @@ Examples:
 
 ```bash
 fabric try local-model
-fabric try local-files --action read
+fabric try local-files --action tools/list,tools/call
 ```
 
 | flag | default | description |
 |---|---|---|
-| `--action` | `—` | capability action to request (default: the kind's action) |
+| `--action` | `—` | capability action(s) to request, comma-separated (default: the kind's, as `fabric grant` mints) |
 | `--prompt` | `Reply in one short sentence: are you reachable over the private mesh?` | prompt to send a model service |
 
 ### `fabric wait`
@@ -1899,6 +1906,61 @@ Run the local agent-protocol gateway
 fabric gateway
 ```
 
+### `fabric gateway freeze`
+
+Emergency stop: refuse a capability (or everything) at this gateway, immediately
+
+Stop calls through this machine's gateway on the very next request. The running
+`fabric gateway proxy` checks the freeze before its authorization cache, the control
+plane and the service, so a frozen call is refused even if it was allowed a
+moment ago — and nothing is forwarded or resolved for it. Needs no session: it
+is a local file, and it works when the control plane is unreachable.
+
+--cap takes the id shown in the CAP column of `fabric gateway ledger`. --all stops
+every request. Freezes add up; `fabric gateway unfreeze` lifts them.
+
+```
+fabric gateway freeze [flags]
+```
+
+Examples:
+
+```bash
+fabric gateway freeze --cap 3f9a1c2b --reason "unexpected bulk export"
+fabric gateway freeze --all --reason "incident 42"
+```
+
+| flag | default | description |
+|---|---|---|
+| `--all` | `false` | freeze every request through this gateway |
+| `--cap` | `[]` | capability id to freeze (repeatable; the CAP column of `fabric gateway ledger`) |
+| `--reason` | `—` | why — shown to the refused caller and in the ledger |
+
+### `fabric gateway ledger`
+
+Show the gateway's per-call egress ledger, newest first
+
+Every call through `fabric gateway proxy` on this machine — forwarded or refused —
+is recorded: when, to which service, the action, the decision, the bytes the
+service sent back (bytes out: what left the data node) and the request bytes
+sent toward it, and the capability's id. Never the token, never the bodies.
+
+```
+fabric gateway ledger [flags]
+```
+
+Examples:
+
+```bash
+fabric gateway ledger --limit 20
+fabric gateway ledger --json
+```
+
+| flag | default | description |
+|---|---|---|
+| `--json` | `false` | JSON output |
+| `--limit` | `50` | most recent N calls |
+
 ### `fabric gateway proxy`
 
 Run the local gateway: forward authorized MCP/A2A calls over the mesh
@@ -1951,6 +2013,29 @@ fabric gateway proxy [flags]
 | `--auth-cache` | `true` | answer repeat calls from memory and resolve in the background (see --help) |
 | `--listen` | `127.0.0.1:7777` | local listen address (loopback by default) |
 | `--self-serve` | `false` | mint and renew capabilities on your session for requests that carry none — loopback only (see --help) |
+
+### `fabric gateway unfreeze`
+
+Lift a gateway freeze for a capability, or all of it
+
+Lift freezes set by `fabric gateway freeze`. --cap lifts one capability; --all
+lifts everything — the gateway-wide stop and every frozen capability.
+
+```
+fabric gateway unfreeze [flags]
+```
+
+Examples:
+
+```bash
+fabric gateway unfreeze --cap 3f9a1c2b
+fabric gateway unfreeze --all
+```
+
+| flag | default | description |
+|---|---|---|
+| `--all` | `false` | lift every freeze, including the gateway-wide one |
+| `--cap` | `[]` | capability id to unfreeze (repeatable) |
 
 ### `fabric gpu-workspace`
 
