@@ -14,7 +14,7 @@ pip install ./sdk/python        # from a checkout
 
 ## Authenticate and make a call
 
-Set the base URL and a bearer token (prod: your Cognito OIDC access token · dev:
+Set the base URL and a bearer token (prod: your Keycloak OIDC ID token · dev:
 `dev:<workspace>`), then call an API. Each resource has its own `*Api` class.
 
 ```python
