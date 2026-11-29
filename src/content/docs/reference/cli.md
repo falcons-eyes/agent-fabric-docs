@@ -1916,7 +1916,10 @@ plane and the service, so a frozen call is refused even if it was allowed a
 moment ago — and nothing is forwarded or resolved for it. Needs no session: it
 is a local file, and it works when the control plane is unreachable.
 
---cap takes the id shown in the CAP column of `fabric gateway ledger`. --all stops
+--cap takes the id shown in the CAP column of `fabric gateway ledger`. A call a
+self-serve gateway authorized shows "self-serve:<service>" there: freezing that
+holds however often the gateway re-mints the capability behind it. --service
+freezes a service by name, whatever capability its callers carry. --all stops
 every request. Freezes add up; `fabric gateway unfreeze` lifts them.
 
 ```
@@ -1927,6 +1930,8 @@ Examples:
 
 ```bash
 fabric gateway freeze --cap 3f9a1c2b --reason "unexpected bulk export"
+fabric gateway freeze --cap self-serve:fin
+fabric gateway freeze --service fin
 fabric gateway freeze --all --reason "incident 42"
 ```
 
@@ -1935,6 +1940,7 @@ fabric gateway freeze --all --reason "incident 42"
 | `--all` | `false` | freeze every request through this gateway |
 | `--cap` | `[]` | capability id to freeze (repeatable; the CAP column of `fabric gateway ledger`) |
 | `--reason` | `—` | why — shown to the refused caller and in the ledger |
+| `--service` | `[]` | service to freeze by name, on any network (repeatable) |
 
 ### `fabric gateway ledger`
 
@@ -2018,8 +2024,9 @@ fabric gateway proxy [flags]
 
 Lift a gateway freeze for a capability, or all of it
 
-Lift freezes set by `fabric gateway freeze`. --cap lifts one capability; --all
-lifts everything — the gateway-wide stop and every frozen capability.
+Lift freezes set by `fabric gateway freeze`. --cap lifts one capability freeze and
+--service one service freeze, each only the kind it names; --all lifts everything —
+the gateway-wide stop and every frozen capability and service.
 
 ```
 fabric gateway unfreeze [flags]
@@ -2029,6 +2036,7 @@ Examples:
 
 ```bash
 fabric gateway unfreeze --cap 3f9a1c2b
+fabric gateway unfreeze --service fin
 fabric gateway unfreeze --all
 ```
 
@@ -2036,6 +2044,7 @@ fabric gateway unfreeze --all
 |---|---|---|
 | `--all` | `false` | lift every freeze, including the gateway-wide one |
 | `--cap` | `[]` | capability id to unfreeze (repeatable) |
+| `--service` | `[]` | service to unfreeze by name (repeatable) |
 
 ### `fabric gpu-workspace`
 
