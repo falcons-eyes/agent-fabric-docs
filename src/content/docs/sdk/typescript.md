@@ -14,8 +14,8 @@ npm install ./sdk/typescript    # from a checkout (or @agentfabric/sdk once publ
 
 ## Authenticate and make a call
 
-Build a `Configuration` with the base URL and a bearer token (prod: your Cognito OIDC
-access token · dev: `dev:<workspace>`), then call an API. Each resource has its own
+Build a `Configuration` with the base URL and a bearer token (prod: your Keycloak OIDC
+ID token · dev: `dev:<workspace>`), then call an API. Each resource has its own
 `*Api` class; every method returns an axios response (`{ data, status, … }`).
 
 ```ts

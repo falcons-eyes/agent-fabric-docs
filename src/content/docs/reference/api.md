@@ -2,7 +2,7 @@
 title: HTTP API reference
 ---
 
-Every route needs your workspace bearer token — `Authorization: Bearer <token>` (Cognito OIDC in production, `dev:<workspace>` in local dev) — except the few marked **public**. A suspended network gets `402 Payment Required` on the billable routes.
+Every route needs your workspace bearer token — `Authorization: Bearer <token>` (an OIDC ID token from Keycloak in production, `dev:<workspace>` in local dev) — except the few marked **public**. A suspended network gets `402 Payment Required` on the billable routes.
 
 Prefer calling this API from code? The [SDKs](/sdk/) (Python / TypeScript / Go) and the [OpenAPI spec](/openapi.yaml) cover the same surface.
 

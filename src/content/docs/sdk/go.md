@@ -15,7 +15,7 @@ import agentfabric "github.com/falcons-eyes/agentfabric-go/agentfabric"  // then
 ## Authenticate and make a call
 
 `NewConfiguration()` defaults `Servers[0]` to `https://api.falconoon.com`. Pass the bearer
-token (prod: your Cognito OIDC access token · dev: `dev:<workspace>`) via the request
+token (prod: your Keycloak OIDC ID token · dev: `dev:<workspace>`) via the request
 context. Each resource is a service on the client; calls use a request-builder + `Execute()`.
 
 ```go
