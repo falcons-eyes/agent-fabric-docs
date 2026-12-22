@@ -8,8 +8,10 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Agent-Fabric',
-      description: 'Publish the AI already running on your own hardware as private services your team can call.',
+      description: 'Publish the AI already running on your own hardware as private services your team can call. Agent-Fabric is a native Falcon Eyes technology.',
       customCss: ['./src/styles/brand.css'],
+      // Footer override adds the "Native Falcon Eyes technology" line to every page.
+      components: { Footer: './src/components/Footer.astro' },
       // Brand falcon-eye mark: dark on light theme, white on dark theme. Keeps the
       // "agent-fabric" wordmark alongside it. favicon.svg is the palette mark.
       logo: {
