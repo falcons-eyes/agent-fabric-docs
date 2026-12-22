@@ -5,6 +5,9 @@ import starlight from '@astrojs/starlight';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://docs.falconoon.com',
+  // Keep HTML-aware whitespace. Astro 7 defaults to 'jsx', which drops the space
+  // between inline elements on separate lines (e.g. in the site footer).
+  compressHTML: true,
   integrations: [
     starlight({
       title: 'Agent-Fabric',
