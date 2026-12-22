@@ -3,6 +3,8 @@
 Public documentation for **agent-fabric**, served at **docs.falconoon.com**. Built
 with [Starlight](https://starlight.astro.build) (Astro).
 
+**Native Falcon Eyes technology** · Agent Fabric is part of [Falcon Eyes](https://falconoon.com/).
+
 > **One-way sync — do not hand-edit `src/content/docs/reference/` or
 > `src/content/docs/guides/`.**
 > Reference pages are generated from source code in the private `agent-fabric`

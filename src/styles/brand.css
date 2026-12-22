@@ -193,3 +193,34 @@
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* --- company sub-brand ------------------------------------------------------
+   Agent-Fabric is a native Falcon Eyes technology. One small pill carries that,
+   on the home page and in the footer of every page. Text on the accent ramp's
+   low step: about 11:1 in both themes. */
+.fe-native {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--sl-color-accent);
+  border-radius: 999px;
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-accent-high);
+  font-size: var(--sl-text-xs);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.fe-partof {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin: 2rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--sl-color-hairline-light);
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+}
+.fe-partof a { color: var(--sl-color-text-accent); }
+.fe-home-brand { margin: 0 0 0.9rem; }

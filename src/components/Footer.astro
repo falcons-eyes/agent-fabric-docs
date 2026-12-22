@@ -1,0 +1,12 @@
+---
+// Starlight's footer, plus the company line that appears on every page.
+import Default from '@astrojs/starlight/components/Footer.astro';
+import NativeBadge from './NativeBadge.astro';
+---
+
+<Default><slot /></Default>
+
+<p class="fe-partof">
+  <NativeBadge />
+  <span>Agent-Fabric is part of <a href="https://falconoon.com/">Falcon Eyes</a>.</span>
+</p>
