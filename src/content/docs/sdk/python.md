@@ -12,6 +12,9 @@ New here? Start with the [SDKs overview](/sdk/) for the auth model and base URLs
 pip install ./sdk/python        # from a checkout
 ```
 
+The SDK is not on PyPI. Install it only from a checkout. The PyPI package `agentfabric` is
+someone else's project and has nothing to do with Agent-Fabric.
+
 ## Authenticate and make a call
 
 Set the base URL and a bearer token (prod: your Keycloak OIDC ID token · dev:

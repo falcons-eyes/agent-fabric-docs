@@ -28,6 +28,12 @@ In dev mode the token is literally the string `dev:` + your workspace name — n
 needed. In production the token is an OIDC access token from your identity provider; treat it
 like any other secret (environment variable, secrets manager — never commit it).
 
+## Install from a checkout only
+
+None of these SDKs is published to npm or PyPI. The npm package `@agentfabric/sdk` and the PyPI
+package `agentfabric` are other people's projects: do not install them for Agent-Fabric, and do not
+give them your token.
+
 ## Quickstart
 
 Each example does the same thing: authenticate and list your networks.
@@ -52,7 +58,7 @@ pip install ./sdk/python        # from a checkout
 ### TypeScript
 
 ```ts
-import { Configuration, NetworksApi } from "@agentfabric/sdk";
+import { Configuration, NetworksApi } from "@falcons-eyes/agent-fabric-sdk";
 
 const config = new Configuration({
   basePath: "https://api.falconoon.com",
@@ -64,7 +70,7 @@ for (const nw of networks) console.log(nw.ID, nw.Name, nw.CIDR);
 ```
 
 ```sh
-npm install ./sdk/typescript    # from a checkout (or @agentfabric/sdk once published)
+npm install ./sdk/typescript    # from a checkout
 ```
 
 ### Go

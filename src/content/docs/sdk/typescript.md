@@ -9,8 +9,11 @@ New here? Start with the [SDKs overview](/sdk/) for the auth model and base URLs
 ## Install
 
 ```sh
-npm install ./sdk/typescript    # from a checkout (or @agentfabric/sdk once published)
+npm install ./sdk/typescript    # from a checkout
 ```
+
+The SDK is not on npm. Install it only from a checkout. The npm package `@agentfabric/sdk` is
+someone else's project and has nothing to do with Agent-Fabric.
 
 ## Authenticate and make a call
 
@@ -19,7 +22,7 @@ ID token · dev: `dev:<workspace>`), then call an API. Each resource has its own
 `*Api` class; every method returns an axios response (`{ data, status, … }`).
 
 ```ts
-import { Configuration, NetworksApi } from "@agentfabric/sdk";
+import { Configuration, NetworksApi } from "@falcons-eyes/agent-fabric-sdk";
 
 const config = new Configuration({
   basePath: "https://api.falconoon.com",
