@@ -12,10 +12,10 @@ $Repo = "falcons-eyes/agent-fabric-docs" # public distribution repo (binaries vi
 $Version = if ($env:AGENT_FABRIC_VERSION) { $env:AGENT_FABRIC_VERSION } else { "latest" }
 $InstallDir = if ($env:AGENT_FABRIC_INSTALL_DIR) { $env:AGENT_FABRIC_INSTALL_DIR } else { Join-Path $env:USERPROFILE ".fabric\bin" }
 
-# minisign public key that signs official releases (key ID D9206C7573E66401). Baked in
+# minisign public key that signs official releases (key ID A6914A6CC6DC6A7A). Baked in
 # so a compromised release channel cannot swap the verifying key. Checked fail-closed
 # when the `minisign` tool is present; otherwise the SHA-256 checksum stays the floor.
-$PubKey = "RWQBZOZzdWwg2cT+504oxn/JRbQpFFN9XZYcjxULD5Z28PQYc/DKACFX"
+$PubKey = "RWR6atzGbEqRprw5t18ZAL60+rsLH3Jx5P9YDAmeBWg1Ukv7zzB2NdBw"
 
 function Say($m) { Write-Host $m }
 
@@ -56,13 +56,15 @@ try {
 	# in the same release). Verified fail-closed against $PubKey when the tool is present.
 	# A missing signature (pre-signing release) or a missing tool falls back to the
 	# checksum floor above, and says so — never a silent skip.
-	$sig = Join-Path $tmp "$asset.minisig"
+	$sig = Join-Path $tmp "$asset.v2.minisig"
 	$haveSig = $true
-	try { Invoke-WebRequest -Uri "$base/$asset.minisig" -OutFile $sig -UseBasicParsing } catch { $haveSig = $false }
+	try { Invoke-WebRequest -Uri "$base/$asset.v2.minisig" -OutFile $sig -UseBasicParsing } catch { $haveSig = $false }
+	# Only releases before v0.1.35 lack a signature from this key, and those are installed by name.
+	if (-not $haveSig -and $Version -eq "latest") { throw "no signature for $asset - refusing to install an unsigned artifact" }
 	if (-not $haveSig) {
 		Say "  signature: none published for this release (checksum-verified)"
 	} elseif (Get-Command minisign -ErrorAction SilentlyContinue) {
-		& minisign -Vm $zip -P $PubKey *> $null
+		& minisign -Vm $zip -x $sig -P $PubKey *> $null
 		if ($LASTEXITCODE -ne 0) { throw "signature verification FAILED for $asset - refusing to install a tampered artifact" }
 		Say "  signature: ok (minisign)"
 	} else {

@@ -14,11 +14,11 @@ BINARIES="fabric afd aflocal"
 VERSION="${AGENT_FABRIC_VERSION:-latest}"
 INSTALL_DIR="${AGENT_FABRIC_INSTALL_DIR:-$HOME/.local/bin}"
 
-# minisign public key that signs official releases (key ID D9206C7573E66401). Baked in
+# minisign public key that signs official releases (key ID A6914A6CC6DC6A7A). Baked in
 # so a compromised release channel cannot also swap the key that would verify its
 # tampered binary. When the `minisign` tool is present the signature is checked fail-
 # closed; otherwise the SHA-256 checksum below remains the floor.
-PUBKEY="RWQBZOZzdWwg2cT+504oxn/JRbQpFFN9XZYcjxULD5Z28PQYc/DKACFX"
+PUBKEY="RWR6atzGbEqRprw5t18ZAL60+rsLH3Jx5P9YDAmeBWg1Ukv7zzB2NdBw"
 
 main() {
 	say "Agent Fabric installer"
@@ -106,12 +106,15 @@ verify_signature() {
 	# (a release cut before signing was enabled) or the `minisign` tool isn't installed,
 	# fall back to the checksum already verified above and say so — never silently skip.
 	dir="$1"; asset="$2"
-	if ! download "${BASE}/${asset}.minisig" "${dir}/${asset}.minisig" 2>/dev/null; then
+	if ! download "${BASE}/${asset}.v2.minisig" "${dir}/${asset}.v2.minisig" 2>/dev/null; then
+		# Only releases before v0.1.35 have no signature from this key, and those are
+		# installed by name. For the latest one, a missing signature is a removed one.
+		[ "$VERSION" != "latest" ] || err "no signature for ${asset} — refusing to install an unsigned artifact"
 		say "  signature: none published for this release (checksum-verified)"
 		return 0
 	fi
 	if check_cmd minisign; then
-		if minisign -Vm "${dir}/${asset}" -P "$PUBKEY" >/dev/null 2>&1; then
+		if minisign -Vm "${dir}/${asset}" -x "${dir}/${asset}.v2.minisig" -P "$PUBKEY" >/dev/null 2>&1; then
 			say "  signature: ok (minisign)"
 		else
 			err "signature verification FAILED for ${asset} — refusing to install a tampered artifact"
