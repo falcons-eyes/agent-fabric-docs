@@ -223,4 +223,9 @@
   font-size: var(--sl-text-sm);
 }
 .fe-partof a { color: var(--sl-color-text-accent); }
+.fe-stats { margin-top: 0.75rem; color: var(--sl-color-gray-3); font-size: var(--sl-text-xs); }
+.fe-stats label { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.25rem; cursor: pointer; }
+.fe-stats input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--sl-color-text-accent); }
+.fe-stats p { margin: 0; max-width: 90ch; }
+.fe-stats a { color: var(--sl-color-text-accent); }
 .fe-home-brand { margin: 0 0 0.9rem; }
