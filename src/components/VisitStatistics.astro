@@ -1,0 +1,37 @@
+---
+// Visit statistics without cookies: what is recorded, and the switch that turns them off.
+// Shown and started on docs.falconoon.com only.
+const base = 'https://stats.falconoon.com';
+const site = '7c0f5a52-3a3e-4b0e-9d0b-6f2f5f7a1c21';
+---
+<div class="fe-stats" data-stats data-base={base} data-site={site} hidden>
+  <label><input type="checkbox" data-stats-off aria-describedby="fe-stats-what" />Turn off visit statistics</label>
+  <p id="fe-stats-what">Without cookies or a browser identifier, we record how you got here, pages viewed, clicks, scrolling, and your approximate location and device type. If your browser sends a do-not-track signal, we record nothing. <a href="https://falconoon.com/privacy#statistics">Privacy policy</a></p>
+  <p role="status"></p>
+</div>
+
+<script>
+  import { optedOut, setOptOut, start } from '../insight/insight.mjs';
+
+  const HOST = 'docs.falconoon.com';
+  const hosts = ['falconoon.com', 'learn.falconoon.com', 'james-joobs.github.io', HOST, 'falcons-eyes.github.io'];
+  const box = document.querySelector<HTMLElement>('[data-stats]');
+  // The privacy policy that covers this site takes effect then.
+  const SINCE = Date.parse('2026-12-25T00:00:00+09:00');
+  if (box && location.hostname === HOST && Date.now() >= SINCE) {
+    const off = box.querySelector<HTMLInputElement>('[data-stats-off]')!;
+    const status = box.querySelector<HTMLElement>('[role=status]')!;
+    const run = () => start({ base: box.dataset.base!, site: box.dataset.site!, hosts });
+    const sync = () => { off.checked = optedOut(); };
+    off.addEventListener('change', () => {
+      status.textContent = setOptOut(off.checked) ? '' : 'This browser could not save the setting.';
+      sync();
+      if (!off.checked) run();
+    });
+    window.addEventListener('storage', sync);
+    window.addEventListener('pageshow', sync);
+    sync();
+    box.hidden = false;
+    run();
+  }
+</script>
