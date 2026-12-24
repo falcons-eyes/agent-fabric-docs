@@ -3,6 +3,34 @@
 import Default from '@astrojs/starlight/components/Footer.astro';
 import NativeBadge from './NativeBadge.astro';
 import VisitStatistics from './VisitStatistics.astro';
+
+const company = 'https://falconoon.com';
+const product = 'https://agent-fabric.falconoon.com';
+const registration = 'https://www.ftc.go.kr/bizCommPop.do?wrkr_no=3558703548';
+const groups = [
+  {
+    title: 'This site',
+    links: [
+      ['About these sites', `${company}/about`],
+      ['Privacy', `${company}/privacy`],
+      ['Terms', `${company}/terms`],
+      ['Refunds', `${company}/refund`],
+      ['Cookies and storage', `${company}/cookies`],
+      ['Support', `${company}/support`],
+    ],
+  },
+  {
+    title: 'Agent-Fabric service',
+    links: [
+      ['Product page', `${product}/`],
+      ['Service privacy', `${product}/legal/privacy.html`],
+      ['Service terms', `${product}/legal/terms.html`],
+      ['Plan refunds', `${product}/legal/refund.html`],
+      ['Service cookies', `${product}/legal/cookies.html`],
+      ['Service support', `${product}/legal/support.html`],
+    ],
+  },
+];
 ---
 
 <Default><slot /></Default>
@@ -11,5 +39,19 @@ import VisitStatistics from './VisitStatistics.astro';
   <NativeBadge />
   <span>Agent-Fabric is part of <a href="https://falconoon.com/">Falcon Eyes</a>.</span>
 </p>
+
+<div class="fe-legal">
+  {groups.map(({ title, links }) => (
+    <nav aria-label={title}>
+      <p>{title}</p>
+      <ul>{links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+    </nav>
+  ))}
+  <address>
+    Falcon Eyes Inc. (<span lang="ko">주식회사 팔콘아이즈</span>) · CEO Hyunwoo Joo<br />
+    Business registration number (South Korea) 355-87-03548 · Mail-order business report number <a href={registration} lang="ko">2026-경기김포-4788</a><br />
+    302-283, 25 Jangcha-ro 13beon-gil, Gochon-eup, Gimpo-si, Gyeonggi-do, South Korea · <a href="mailto:support@falconoon.com">support@falconoon.com</a>
+  </address>
+</div>
 
 <VisitStatistics />
