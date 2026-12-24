@@ -223,6 +223,19 @@
   font-size: var(--sl-text-sm);
 }
 .fe-partof a { color: var(--sl-color-text-accent); }
+.fe-legal {
+  display: grid;
+  gap: 1.25rem 2rem;
+  margin-top: 1.25rem;
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-xs);
+}
+.fe-legal p { margin: 0; color: var(--sl-color-white); font-weight: 600; }
+.fe-legal ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0; padding: 0; list-style: none; }
+.fe-legal li { margin: 0; }
+.fe-legal li a { display: inline-flex; align-items: center; min-height: 2rem; }
+.fe-legal a { color: var(--sl-color-text-accent); }
+.fe-legal address { margin: 0; font-style: normal; line-height: 1.8; }
 .fe-stats { margin-top: 0.75rem; color: var(--sl-color-gray-3); font-size: var(--sl-text-xs); }
 .fe-stats label { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.25rem; cursor: pointer; }
 .fe-stats input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--sl-color-text-accent); }
