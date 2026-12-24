@@ -16,7 +16,9 @@ const site = '7c0f5a52-3a3e-4b0e-9d0b-6f2f5f7a1c21';
   const HOST = 'docs.falconoon.com';
   const hosts = ['falconoon.com', 'learn.falconoon.com', 'james-joobs.github.io', HOST, 'falcons-eyes.github.io'];
   const box = document.querySelector<HTMLElement>('[data-stats]');
-  if (box && location.hostname === HOST) {
+  // The privacy policy that covers this site takes effect then.
+  const SINCE = Date.parse('2026-12-25T00:00:00+09:00');
+  if (box && location.hostname === HOST && Date.now() >= SINCE) {
     const off = box.querySelector<HTMLInputElement>('[data-stats-off]')!;
     const status = box.querySelector<HTMLElement>('[role=status]')!;
     const run = () => start({ base: box.dataset.base!, site: box.dataset.site!, hosts });
