@@ -85,13 +85,17 @@ address other machines could reach.
 
 ## Choosing the action
 
+Name the service with its kind, as in `llm://codegen-llm`. If you leave out
+`--action`, you get the usual one for that kind. For `mcp` that covers connecting,
+listing tools and calling them.
+
 The action must match what the caller will actually do. Granting more than they
 need is the whole thing this mechanism exists to avoid.
 
 | service kind | usual action |
 |---|---|
 | `llm`, `router`, `endpoint` | `invoke` |
-| `mcp` | `read` |
+| `mcp` | the method names, such as `tools/list,tools/call` |
 | `a2a` | `delegate` |
 | `tcp` | `connect` |
 
@@ -102,7 +106,7 @@ in chat while they are at their keyboard. Longer lifetimes are for automation
 that cannot be re-issued interactively.
 
 ```sh
-fabric grant mcp://local-files --action read --ttl 8h
+fabric grant mcp://local-files --ttl 8h
 ```
 
 A token can last 7 days at most. Prefer a short lifetime and a re-issue over a
@@ -114,7 +118,12 @@ To end a token early, revoke it:
 fabric grant revoke <token>
 ```
 
-The gateway refuses it from the next check on, and other tokens keep working.
+Other tokens for the same service keep working. A gateway that accepted the token
+in the last few minutes can still let a call through while it checks again. After
+that check it refuses the token. To have it refused at once, run the gateway with
+`fabric gateway proxy --auth-cache=false`; every call then waits for the control
+plane.
+
 Owners and admins can also revoke by the id that `fabric grant` prints.
 
 :::note

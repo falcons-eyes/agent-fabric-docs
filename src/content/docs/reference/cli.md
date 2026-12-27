@@ -145,8 +145,12 @@ fabric grant llm://codegen
 
 Revoke one capability token before it expires
 
-End a single token early. The gateway refuses it, and any narrower copy made from
-it, from the next call on. Other tokens for the same service keep working.
+End a single token early, along with any narrower copy made from it. Other tokens
+for the same service keep working.
+
+A gateway that accepted the token in the last few minutes can still let a call
+through while it checks again; after that check it refuses the token. A gateway
+started with `fabric gateway proxy --auth-cache=false` refuses it at once.
 
 Pass the token if you have it: you can revoke tokens you issued and tokens for
 services on machines you enrolled. Org owners and admins can revoke any token, and
