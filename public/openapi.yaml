@@ -308,8 +308,21 @@ paths:
                     description: unauthorized (missing or invalid bearer token)
     /api/capabilities:
         post:
-            summary: issue a macaroon-style capability token
+            summary: issue a macaroon-style capability token (owner, admin, whoever enrolled the machine, or an allowed issuer; lifetime capped)
             operationId: post_api_capabilities
+            tags:
+                - capabilities
+            security:
+                - bearerAuth: []
+            responses:
+                "200":
+                    description: OK
+                "401":
+                    description: unauthorized (missing or invalid bearer token)
+    /api/capabilities/revoke:
+        post:
+            summary: revoke one capability token before it expires, by token or by id
+            operationId: post_api_capabilities_revoke
             tags:
                 - capabilities
             security:
@@ -1664,6 +1677,30 @@ paths:
         delete:
             summary: remove a published service from a node
             operationId: delete_api_nodes_id_services_name
+            tags:
+                - nodes
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: name
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                "401":
+                    description: unauthorized (missing or invalid bearer token)
+    /api/nodes/{id}/services/{name}/issuers:
+        put:
+            summary: choose who else may issue access to a service (owner, admin, or whoever enrolled the machine)
+            operationId: put_api_nodes_id_services_name_issuers
             tags:
                 - nodes
             security:

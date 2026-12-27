@@ -15,6 +15,33 @@ fabric grant llm://codegen-llm --action invoke --ttl 30m
 
 The output is the token. Give it to whoever needs the access.
 
+## Who can grant access
+
+You can grant access to services on machines you enrolled. Workspace owners and
+admins can grant access to any service. To let someone else grant access to one
+of yours, add them to that service:
+
+```sh
+fabric service issuers codegen-llm --add teammate@example.com
+```
+
+If you joined a machine before 27 December 2026, the workspace has no record of
+who enrolled it. An owner or admin can still grant access to its services. To do
+it yourself, register the machine again under the name it already has, restart
+the tunnel, and then publish its services again:
+
+```sh
+fabric join --name <machine>
+sudo -E fabric down
+sudo -E fabric up
+```
+
+:::note
+`fabric service issuers` and `fabric grant revoke` need a `fabric` release newer
+than v0.1.36. Run `fabric version` to see yours and `fabric update` to get the
+latest.
+:::
+
 ## Using it
 
 The holder exchanges the token for the live coordinates of the service:
@@ -49,6 +76,9 @@ working; nothing to re-grant. A request that carries a real capability is still
 authorized by that capability, so a teammate's token works through the same
 gateway.
 
+Self-serve covers the services you may grant access to. For anyone else's, use a
+token they give you.
+
 Self-serve only binds to loopback. Anything that can reach the port can reach
 every service your session can, so the gateway refuses to self-serve on an
 address other machines could reach.
@@ -75,21 +105,30 @@ that cannot be re-issued interactively.
 fabric grant mcp://local-files --action read --ttl 8h
 ```
 
-Prefer a short lifetime and a re-issue over a long one you will forget about.
-There is no revoke-a-single-token command by design — the expiry is the revoke,
-which is why it is worth setting deliberately.
+A token can last 7 days at most. Prefer a short lifetime and a re-issue over a
+long one you will forget about.
+
+To end a token early, revoke it:
+
+```sh
+fabric grant revoke <token>
+```
+
+The gateway refuses it from the next check on, and other tokens keep working.
+Owners and admins can also revoke by the id that `fabric grant` prints.
 
 :::note
-If you need access that outlives a working session and that you can withdraw on
-demand, you want a demo room rather than a raw token — it has an owner, a clock
-you can extend, and a one-click revoke. See
+For access that someone outside your workspace will use for days, create a demo
+room instead of a raw token. It has an owner, a clock you can extend and a usage
+counter. See
 [Give a customer a demo](/guides/customer-demos/).
 :::
 
 ## Scoped services
 
-If the service was published with `--scope`, a capability only works when it
-carries the matching scope. Publishing and granting have to agree:
+If a service was published with `--scope`, the gateway only accepts tokens that
+carry that scope. `fabric grant` adds it for you. If you change a service's
+scope, tokens issued for the old one stop working.
 
 ```sh
 # on the machine hosting it

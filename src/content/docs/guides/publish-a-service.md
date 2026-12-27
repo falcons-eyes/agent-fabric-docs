@@ -69,8 +69,9 @@ fabric serve http://127.0.0.1:11434/v1 --name codegen-llm --kind llm
 fabric serve http://127.0.0.1:11434/v1 --name ollama-2 --kind llm
 ```
 
-Names are per-network. Publishing a second service with an existing name on the
-same network replaces the first.
+Publishing again under a name this machine already uses replaces that service.
+Only the person who enrolled the machine, or a workspace owner or admin, can
+replace or remove a service on it.
 
 ## Check it landed
 
@@ -88,16 +89,15 @@ fabric service test codegen-llm
 
 ## Restrict who can reach it
 
-By default any machine on the network can be granted access. `--scope` requires
-a caller's capability to carry a matching scope, which is how you keep a service
-reachable by only part of the network:
+Nobody can call a service without a token. You, workspace owners and admins, and
+anyone you list with `fabric service issuers` can issue one. `--scope` labels the
+service, and the gateway refuses tokens that do not carry the same label:
 
 ```sh
 fabric serve http://127.0.0.1:8080 --name payroll-api --kind endpoint --scope finance
 ```
 
-Scopes are a filter on capabilities, not a replacement for them — a caller still
-needs a token. See [Grant scoped access](/guides/grant-access/).
+See [Grant scoped access](/guides/grant-access/).
 
 ## What the cloud learns
 

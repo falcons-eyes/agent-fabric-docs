@@ -110,8 +110,13 @@ Mint a capability token for a private resource (e.g. mcp://local-files)
 
 Mint a short-lived, scoped capability token that lets someone reach one private
 resource through the gateway — nothing else, and only until it expires. Give the
-token to a teammate or paste it into `fabric resolve`. Revoke reach by letting it
-expire (default 10m) rather than reconfiguring the service.
+token to a teammate or paste it into `fabric resolve`. It ends when it expires
+(default 10m, at most 7 days unless the server says otherwise), or sooner with
+`fabric grant revoke`.
+
+You can grant access to services on machines you enrolled. Org owners and admins
+can grant access to any service, and `fabric service issuers` lets someone else
+grant access to one of yours.
 
 --action takes a comma-separated list, and one token covers all of it. The
 gateway authorizes an MCP or A2A call by its JSON-RPC method, so for MCP the
@@ -135,6 +140,31 @@ fabric grant llm://codegen
 | `--action` | `—` | granted action(s), comma-separated (default: the kind's — llm/router/endpoint invoke, mcp initialize,notifications/initialized,tools/list,tools/call, a2a delegate, tcp connect) |
 | `--json` | `false` | JSON output |
 | `--ttl` | `10m0s` | token lifetime |
+
+### `fabric grant revoke`
+
+Revoke one capability token before it expires
+
+End a single token early. The gateway refuses it, and any narrower copy made from
+it, from the next call on. Other tokens for the same service keep working.
+
+Pass the token if you have it: you can revoke tokens you issued and tokens for
+services on machines you enrolled. Org owners and admins can revoke any token, and
+can also name it by the id that `fabric grant` printed.
+
+Use - to read the token from standard input, which keeps it out of your shell
+history.
+
+```
+fabric grant revoke [token|id]
+```
+
+Examples:
+
+```bash
+fabric grant revoke cap2_0123456789abcdef
+pbpaste | fabric grant revoke -
+```
 
 ### `fabric ip`
 
@@ -325,6 +355,34 @@ Show details for a private service (by name or private name)
 ```
 fabric service inspect [name]
 ```
+
+### `fabric service issuers`
+
+Show or change who else may grant access to a service
+
+The person who enrolled a machine can grant access to the services on it, and so can
+org owners and admins. List someone here to let them run `fabric grant` for this one
+service too. They cannot change the service or this list.
+
+Name people by the email or the id that `fabric workspace members` shows.
+
+```
+fabric service issuers [name] [flags]
+```
+
+Examples:
+
+```bash
+fabric service issuers local-files
+fabric service issuers local-files --add teammate@example.com
+fabric service issuers local-files --remove teammate@example.com
+```
+
+| flag | default | description |
+|---|---|---|
+| `--add` | `[]` | email or id of the person to allow (repeatable) |
+| `--node` | `—` | machine name, when several publish the same service |
+| `--remove` | `[]` | email or id of the person to stop allowing (repeatable) |
 
 ### `fabric service list`
 

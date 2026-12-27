@@ -63,6 +63,7 @@ Enroll devices, manage nodes, publish services on them, and drive desired-state 
 - `POST /api/nodes/{id}/heartbeat` — node liveness + reachability candidates
 - `POST /api/nodes/{id}/services` — attach a private service (mcp/a2a/llm/…)
 - `DELETE /api/nodes/{id}/services/{name}` — remove a published service from a node
+- `PUT /api/nodes/{id}/services/{name}/issuers` — choose who else may issue access to a service (owner, admin, or whoever enrolled the machine)
 - `POST /api/nodes/{id}/jobs` — enqueue an allow-listed desired-state job for a node
 - `GET /api/nodes/{id}/jobs` — list a node's desired-state jobs (?status=pending for the node poll)
 - `GET /api/nodes/{id}/capabilities` — what a node can be used as (gpu/model_server/tool_server/agent_host/gateway), derived from reported state
@@ -80,7 +81,8 @@ The signed peer map, its verify key, and relay admission.
 
 Mint scoped tokens and resolve private services through the gateway.
 
-- `POST /api/capabilities` — issue a macaroon-style capability token
+- `POST /api/capabilities` — issue a macaroon-style capability token (owner, admin, whoever enrolled the machine, or an allowed issuer; lifetime capped)
+- `POST /api/capabilities/revoke` — revoke one capability token before it expires, by token or by id
 - `POST /api/gateway/resolve` — resolve a service via a capability; 402 if suspended
 
 ## Remote console access

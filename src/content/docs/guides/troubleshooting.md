@@ -89,7 +89,11 @@ A refusal is the gateway working, so read it literally.
 - **Expired.** Tokens default to 10 minutes. Mint another; there is nothing to
   reconfigure.
 - **Scope mismatch.** If the service was published with `--scope`, the
-  capability has to carry it. Check with `fabric service inspect <name>`.
+  capability has to carry it. Check with `fabric service inspect <name>`. If the
+  scope changed after the token was issued, mint another.
+
+If `fabric grant` itself is refused, you may not issue access to that service.
+See [Who can grant access](/guides/grant-access/#who-can-grant-access).
 
 To see the whole loop pass and fail on purpose:
 

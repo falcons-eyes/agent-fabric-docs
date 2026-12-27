@@ -7,8 +7,9 @@ sidebar:
 
 A demo room is **time-boxed access to one of your private services, for someone
 outside your network**. It exists because the alternatives are both bad: giving a
-prospect a raw capability token means you cannot take it back, and standing up a
-public endpoint means opening the thing you bought Agent-Fabric to avoid.
+prospect a raw capability token leaves you with no clock to extend and no usage
+counter, and standing up a public endpoint means opening the thing you bought
+Agent-Fabric to avoid.
 
 A room has an owner, a clock, a usage counter and a revoke.
 
@@ -20,7 +21,8 @@ you watch afterwards is a dashboard.
 
 1. Publish the service you want to show — see [Publish a service](/guides/publish-a-service/).
 2. Open **Delivery → Demo rooms** and choose **New demo**.
-3. Pick the service, name the room after the customer, and set an expiry.
+3. Pick the service, name the room after the customer, and set an expiry. It has
+   to be a service you may [grant access to](/guides/grant-access/#who-can-grant-access).
 
 You get back a shareable connection bundle. Send that; the customer needs
 nothing else and never touches your network directly.
