@@ -11,6 +11,32 @@ servers:
     - url: http://127.0.0.1:8080
       description: local dev control plane
 paths:
+    /api/account:
+        delete:
+            summary: 'delete your account: workspaces you are alone in, your membership elsewhere, then your sign-in (console sign-in only; body {confirm: your email}; 202 if only the sign-in is left, repeat to finish)'
+            operationId: delete_api_account
+            tags:
+                - account
+            security:
+                - bearerAuth: []
+            responses:
+                "200":
+                    description: OK
+                "401":
+                    description: unauthorized (missing or invalid bearer token)
+    /api/account/deletion:
+        get:
+            summary: what deleting your account would delete, keep and be blocked by (console sign-in only)
+            operationId: get_api_account_deletion
+            tags:
+                - account
+            security:
+                - bearerAuth: []
+            responses:
+                "200":
+                    description: OK
+                "401":
+                    description: unauthorized (missing or invalid bearer token)
     /api/activity:
         get:
             summary: recent security/operator actions for the caller org (who/what/when), newest-first (?limit=, default 20, max 100)

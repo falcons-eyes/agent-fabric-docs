@@ -187,6 +187,8 @@ Metered usage and subscription checkout.
 ## Other
 
 - `GET /r/{slug}` *(public)* — public demo connect page — mints a scoped connection token from the share slug (unauthenticated; rate-limited)
+- `GET /api/account/deletion` — what deleting your account would delete, keep and be blocked by (console sign-in only)
+- `DELETE /api/account` — delete your account: workspaces you are alone in, your membership elsewhere, then your sign-in (console sign-in only; body {confirm: your email}; 202 if only the sign-in is left, repeat to finish)
 - `GET /api/overview` — one-shot Home aggregate for the caller org: networks + all nodes + usage totals/events + demo rooms (avoids the dashboard N+1)
 - `GET /api/activity` — recent security/operator actions for the caller org (who/what/when), newest-first (?limit=, default 20, max 100)
 - `GET /api/notifications` — in-app notifications (console bell), newest-first with unread count
